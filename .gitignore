@@ -1,5 +1,7 @@
 target/
 out/
+installer/out/
+installer/payload/
 *.tmp
 .qmlls.ini
 __pycache__/

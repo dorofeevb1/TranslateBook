@@ -45,10 +45,16 @@ vLLM, Ollama и другими. Есть оффлайн-режим `--dry-run`, 
 
 | Платформа | Файл |
 |-----------|------|
-| Windows x64 | `booktrans-v*.zip` |
+| Windows x64 (установщик) | `booktrans-v*-setup-x64.exe` |
+| Windows x64 (portable) | `booktrans-v*.zip` |
 | Linux x64 | `booktrans-v*.tar.gz` |
 | macOS Apple Silicon | `booktrans-v*-aarch64-apple-darwin.tar.gz` |
 | macOS Intel | `booktrans-v*-x86_64-apple-darwin.tar.gz` |
+
+Установщик для Windows ведёт по шагам: язык (русский/английский), лицензия,
+папка установки, ярлыки, добавление в `PATH`, поле для ключа API (пишется
+в переменную окружения `BOOKTRANS_API_KEY`, шаг можно пропустить). Удаление —
+через «Установленные приложения», при удалении чистятся `PATH` и ключ.
 
 ## Быстрый старт
 

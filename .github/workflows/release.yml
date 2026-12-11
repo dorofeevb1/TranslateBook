@@ -57,6 +57,19 @@ jobs:
           Copy-Item examples/* "$name/examples/"
           Compress-Archive -Path $name -DestinationPath "$name.zip"
 
+      - name: Build installer
+        if: matrix.ext == 'zip'
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $payload = "booktrans-$($env:GITHUB_REF_NAME)-${{ matrix.target }}"
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" `
+            /DMyAppVersion=$env:GITHUB_REF_NAME `
+            /DPayloadDir="$payload" `
+            installer\booktrans.iss
+          Move-Item "installer\out\TranslateBook-*-setup-x64.exe" `
+            "booktrans-$($env:GITHUB_REF_NAME)-setup-x64.exe"
+
       - name: Package (Unix)
         if: matrix.ext == 'tar.gz'
         shell: bash
@@ -73,4 +86,4 @@ jobs:
       - name: Upload to Release
         uses: softprops/action-gh-release@v2
         with:
-          files: booktrans-${{ github.ref_name }}-*.${{ matrix.ext }}
+          files: booktrans-${{ github.ref_name }}-*
