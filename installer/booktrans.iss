@@ -60,6 +60,10 @@ Name: "{group}\TranslateBook"; Filename: "{app}\TranslateBook.exe"
 Name: "{autodesktop}\TranslateBook"; Filename: "{app}\TranslateBook.exe"; \
     Tasks: desktopicon
 
+[Run]
+Filename: "{app}\TranslateBook.exe"; Description: "{cm:LaunchProgram,TranslateBook}"; \
+    Flags: nowait postinstall skipifsilent
+
 [Code]
 var
   ApiKeyPage: TInputQueryWizardPage;

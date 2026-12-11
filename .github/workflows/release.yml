@@ -41,6 +41,13 @@ jobs:
         with:
           key: ${{ matrix.target }}
 
+      - name: Set version from tag
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          sed -i "s/^version = \".*\"/version = \"$VERSION\"/" Cargo.toml
+          grep "^version" Cargo.toml
+
       - name: Build
         run: cargo build --release --target ${{ matrix.target }}
 
@@ -53,6 +60,18 @@ jobs:
             --distpath ui/dist --workpath ui/build --specpath ui/build `
             ui/booktrans_qt.py
 
+      - name: Smoke test Qt UI
+        if: matrix.ext == 'zip'
+        shell: pwsh
+        run: |
+          Copy-Item target/${{ matrix.target }}/release/booktrans.exe ui/dist/
+          Start-Process ui/dist/TranslateBook.exe
+          Start-Sleep -Seconds 10
+          if (-not (Get-Process TranslateBook -ErrorAction SilentlyContinue)) {
+            throw "TranslateBook.exe did not stay running"
+          }
+          Stop-Process -Name TranslateBook -Force
+
       - name: Package (Windows)
         if: matrix.ext == 'zip'
         shell: pwsh
@@ -64,6 +83,8 @@ jobs:
           Copy-Item README.md,LICENSE "$name/"
           Copy-Item glossaries/* "$name/glossaries/"
           Copy-Item examples/* "$name/examples/"
+          if (-not (Test-Path "$name/TranslateBook.exe")) { throw "payload: TranslateBook.exe missing" }
+          if (-not (Test-Path "$name/booktrans.exe")) { throw "payload: booktrans.exe missing" }
           Compress-Archive -Path $name -DestinationPath "$name.zip"
 
       - name: Build installer

@@ -26,7 +26,6 @@ from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
     QFileDialog,
-    QFormLayout,
     QGridLayout,
     QGroupBox,
     QHBoxLayout,
@@ -122,7 +121,7 @@ class TranslationWorker(QThread):
         if process is not None and process.state() != QProcess.ProcessState.NotRunning:
             process.kill()
 
-    def run(self) -> None:  # noqa: D401 - QThread entry point
+    def run(self) -> None:
         for row, (source, target) in enumerate(self._jobs):
             if self._stopped:
                 self.finished_job.emit(row, False, "остановлено")
@@ -280,8 +279,8 @@ class MainWindow(QMainWindow):
 
         options_box = QGroupBox("Параметры перевода")
         form = QGridLayout(options_box)
-        self._model = QLineEdit("truerouter/deepseek/deepseek-v4.1-flash-1017")
-        self._base_url = QLineEdit("https://llm.trueconf.com/v1")
+        self._model = QLineEdit("gpt-4o-mini")
+        self._base_url = QLineEdit("https://api.openai.com/v1")
         self._reasoning = QComboBox()
         self._reasoning.addItems(["none", "low", "medium", "по умолчанию"])
         self._chunk = QSpinBox()

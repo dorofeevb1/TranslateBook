@@ -26,5 +26,10 @@ jobs:
       - name: Clippy
         run: cargo clippy --all-targets
 
+      - name: Ruff (Python UI)
+        uses: astral-sh/ruff-action@v3
+        with:
+          args: check ui/
+
       - name: Tests
         run: cargo test
