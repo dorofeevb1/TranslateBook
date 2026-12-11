@@ -90,7 +90,6 @@ jobs:
           name="booktrans-${GITHUB_REF_NAME}-${{ matrix.target }}"
           mkdir -p "$name/glossaries" "$name/examples"
           cp target/${{ matrix.target }}/release/booktrans "$name/"
-          cp target/${{ matrix.target }}/release/booktrans-ui "$name/"
           cp README.md LICENSE "$name/"
           cp glossaries/* "$name/glossaries/"
           cp examples/* "$name/examples/"
