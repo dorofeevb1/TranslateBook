@@ -44,18 +44,6 @@ jobs:
       - name: Build
         run: cargo build --release --target ${{ matrix.target }}
 
-      - name: Package (Windows)
-        if: matrix.ext == 'zip'
-        shell: pwsh
-        run: |
-          $name = "booktrans-$($env:GITHUB_REF_NAME)-${{ matrix.target }}"
-          New-Item -ItemType Directory -Path "$name/glossaries","$name/examples" -Force | Out-Null
-          Copy-Item target/${{ matrix.target }}/release/booktrans.exe "$name/"
-          Copy-Item README.md,LICENSE "$name/"
-          Copy-Item glossaries/* "$name/glossaries/"
-          Copy-Item examples/* "$name/examples/"
-          Compress-Archive -Path $name -DestinationPath "$name.zip"
-
       - name: Build Qt UI
         if: matrix.ext == 'zip'
         shell: pwsh
@@ -64,6 +52,19 @@ jobs:
           pyinstaller --onefile --windowed --name TranslateBook `
             --distpath ui/dist --workpath ui/build --specpath ui/build `
             ui/booktrans_qt.py
+
+      - name: Package (Windows)
+        if: matrix.ext == 'zip'
+        shell: pwsh
+        run: |
+          $name = "booktrans-$($env:GITHUB_REF_NAME)-${{ matrix.target }}"
+          New-Item -ItemType Directory -Path "$name/glossaries","$name/examples" -Force | Out-Null
+          Copy-Item target/${{ matrix.target }}/release/booktrans.exe "$name/"
+          Copy-Item ui/dist/TranslateBook.exe "$name/"
+          Copy-Item README.md,LICENSE "$name/"
+          Copy-Item glossaries/* "$name/glossaries/"
+          Copy-Item examples/* "$name/examples/"
+          Compress-Archive -Path $name -DestinationPath "$name.zip"
 
       - name: Build installer
         if: matrix.ext == 'zip'
