@@ -40,7 +40,8 @@ vLLM, Ollama и другими. Есть оффлайн-режим `--dry-run`, 
 
 Готовые сборки под Windows, Linux и macOS публикуются в
 [Releases](https://github.com/dorofeevb1/TranslateBook/releases/latest) автоматически
-при каждом теге `v*`. В архиве — `booktrans`, `booktrans-ui`, README, LICENSE
+при каждом теге `v*`. В архиве — `booktrans` (CLI), `TranslateBook.exe`
+(приложение), README, LICENSE
 и готовые глоссарии.
 
 | Платформа | Файл |

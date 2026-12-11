@@ -1,7 +1,7 @@
 ; TranslateBook installer (Inno Setup 6).
 ; Build in CI or locally:
 ;   ISCC /DMyAppVersion=v0.2.0 /DPayloadDir=<payload-dir> installer\booktrans.iss
-; <payload-dir> must contain booktrans.exe, booktrans-ui.exe, README.md,
+; <payload-dir> must contain booktrans.exe, TranslateBook.exe, README.md,
 ; LICENSE, glossaries\ and examples\.
 
 #ifndef MyAppVersion
