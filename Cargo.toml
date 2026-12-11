@@ -1,0 +1,51 @@
+[package]
+name = "booktrans"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Translate an English book into Russian through any OpenAI-compatible API"
+license = "MIT"
+readme = "README.md"
+keywords = ["translation", "llm", "openai", "cli", "epub"]
+categories = ["command-line-utilities", "text-processing"]
+
+[features]
+default = ["pdf"]
+pdf = ["dep:pdf-extract"]
+
+[[bin]]
+name = "booktrans-ui"
+path = "src/bin/booktrans_ui.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+futures = "0.3"
+pdf-extract = { version = "0.12", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "macros", "rt-multi-thread", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+zip = "2"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unused_must_use = "deny"
+
+[lints.clippy]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "warn", priority = -1 }
+style = { level = "warn", priority = -1 }
+complexity = { level = "warn", priority = -1 }
+perf = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

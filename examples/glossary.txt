@@ -1,0 +1,4 @@
+# Имена и термины
+lighthouse = маяк
+harbourmaster = начальник порта
+Mara = Мара
