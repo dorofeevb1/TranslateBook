@@ -5,3 +5,8 @@ installer/payload/
 *.tmp
 .qmlls.ini
 __pycache__/
+
+ui/dist/
+ui/build/
+
+installer/shots/

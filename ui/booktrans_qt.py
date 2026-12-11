@@ -50,8 +50,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 def find_engine(repo: Path) -> Path:
-    """Returns the newest compiled engine binary."""
-    candidates = [
+    """Returns the engine binary: next to this executable first, then the repo build."""
+    candidates: list[Path] = []
+    if getattr(sys, "frozen", False):
+        candidates.append(Path(sys.executable).resolve().parent / "booktrans.exe")
+    candidates += [
         repo / "target" / "release" / "booktrans.exe",
         repo / "target" / "debug" / "booktrans.exe",
     ]

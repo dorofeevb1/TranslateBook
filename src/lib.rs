@@ -47,7 +47,6 @@ pub mod resume;
 pub mod state;
 pub mod text;
 pub mod translator;
-pub mod ui;
 pub mod xhtml;
 
 pub use error::Error;

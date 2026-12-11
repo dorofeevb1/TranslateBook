@@ -31,7 +31,7 @@ WizardStyle=modern
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequiredOverridesAllowed=dialog commandline
 ChangesEnvironment=yes
-UninstallDisplayIcon={app}\booktrans-ui.exe
+UninstallDisplayIcon={app}\TranslateBook.exe
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -47,7 +47,7 @@ Name: "apikey"; Description: "Save the API key (BOOKTRANS_API_KEY)"; \
 
 [Files]
 Source: "{#PayloadDir}\booktrans.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#PayloadDir}\booktrans-ui.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#PayloadDir}\TranslateBook.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#PayloadDir}\glossaries\*"; DestDir: "{app}\glossaries"; \
@@ -56,10 +56,8 @@ Source: "{#PayloadDir}\examples\*"; DestDir: "{app}\examples"; \
     Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\TranslateBook UI"; Filename: "{app}\booktrans-ui.exe"
-Name: "{group}\TranslateBook CLI"; Filename: "{app}\booktrans.exe"; \
-    Parameters: "--help"
-Name: "{autodesktop}\TranslateBook UI"; Filename: "{app}\booktrans-ui.exe"; \
+Name: "{group}\TranslateBook"; Filename: "{app}\TranslateBook.exe"
+Name: "{autodesktop}\TranslateBook"; Filename: "{app}\TranslateBook.exe"; \
     Tasks: desktopicon
 
 [Code]
